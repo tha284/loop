@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loop - Achados e Perdidos</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="main-container" role="application" aria-label="Loop App">
+        
+        <div class="fixed-header-wrapper" id="fixedHeaderWrapper">
+            <header class="appbar" id="appbar">
+                <div class="logo">
+                    <div class="mark">
+                        <img src="logo.png" alt="Loop Logo">
+                    </div>
+                    <span>Loop</span>
+                </div>
+                <div class="searchbar" id="searchbar">
+                    <input id="searchInput" placeholder="Buscar Item" class="form-control" />
+                    <button id="searchBtn" title="Buscar">🔍</button>
+                </div>
+            </header>
+        </div>
+        
+        <main id="welcome" class="screen active">
+            <div class="welcome">
+                <div class="logo-title">LOOP</div>
+                <div class="text-container">
+                    <p>Aqui você pode encontrar ou devolver objetos perdidos no shopping.</p>
+                    <p>Conecte-se com outras pessoas e ajude a criar uma rede de solidariedade.</p>
+                </div>
+                <div class="cta">
+                    <button class="btn enter" id="enterBtn">Entrar</button>
+                </div>
+            </div>
+        </main>
+
+        <main id="listScreen" class="screen">
+            <div class="list" id="itemsList">
+            </div>
+        </main>
+
+        <main id="detailsScreen" class="screen">
+            <div class="details-card" id="detailsCard">
+            </div>
+            <div style="margin-top: 12px; display: flex; justify-content: space-between;">
+                <button class="btn" id="backToList">Voltar</button>
+                <button class="btn encontrado" id="viewMapBtn">VER NO MAPA</button>
+            </div>
+            <div style="margin-top: 10px; text-align: right;">
+                <button class="btn encontrado" id="foundBtn" style="width: 100%;">Marcar como Encontrado</button>
+            </div>
+        </main>
+
+        <main id="postScreen" class="screen">
+            <form id="postForm" class="post-card">
+                <div class="file-preview" id="imagePreview">
+                    <span class="plus">+</span>
+                    <span class="text">Adicionar Foto (clique para abrir câmera/galeria)</span>
+                </div>
+                
+                <input type="file" id="fileInput" name="photo" accept="image/*" capture="camera" style="display: none;" />
+                <input id="postProduct" name="name" placeholder="Produto (ex: Celular Samsung)" class="form-control" required />
+                <textarea id="postNotes" name="description" rows="4" placeholder="Descrição e observações (opcional)" class="form-control"></textarea>
+                <input type="hidden" name="status" value="FOUND" />
+                <div class="form-group">
+                    <button type="button" class="btn" id="cancelPost">Cancelar</button>
+                    <button type="submit" class="btn encontrado">Postar</button>
+                </div>
+            </form>
+        </main>
+
+        <main id="mapScreen" class="screen">
+            <div class="map-container" id="mapid"></div>
+            <div style="margin-top: 10px;">
+                <button class="btn" id="backFromMap">Voltar</button>
+            </div>
+        </main>
+
+        <div class="fixed-footer-wrapper" id="fixedFooterWrapper">
+            <footer class="bottom-actions" id="footer">
+                <button class="btn encontrado full-width" id="encontradoBtn">ENCONTRADO</button>
+            </footer>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
